@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "PC-91188: Single-Junction Capture of the First Subleading Correction to Optimal Low-Porosity Permeability"
+message: "If you use this proof, please cite it as below."
+type: software
+authors:
+  - family-names: "Chen"
+    given-names: "Bo"
+    affiliation: "University of Hong Kong"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/bochencs/pc91188-single-junction-low-porosity-permeability"

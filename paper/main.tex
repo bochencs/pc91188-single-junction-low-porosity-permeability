@@ -1,0 +1,768 @@
+\documentclass[11pt]{article}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+\title{Single-Junction Capture of the First Subleading Correction to Optimal Low-Porosity Permeability}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve OpenPhysics Commons problem PC-91188 affirmatively for the unrestricted class of open periodic pores of volume $3\pi L$ in the flat cubic torus $\mathbb{T}_L^3$ with signed permutation symmetry about the origin. We prove that the renormalized permeability surplus satisfies $S(L) \to J \in (0, \infty)$ as $L \to \infty$, coinciding with $\lim_{C \to \infty}\liminf_{L \to \infty} S_C(L) = \lim_{C \to \infty}\limsup_{L \to \infty} S_C(L) = J$, where $J$ is the single-junction supremum over compact junction modifications of three unit pipes. Equivalently, $k_{\mathrm{opt}} = \frac{\phi^2}{72\pi} + \frac{J}{72\pi\sqrt{3\pi}}\phi^{5/2} + o(\phi^{5/2})$ as $\phi \to 0$.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{PC-091188. Result, proof order and scope}
+
+\subsection{Result}
+
+For the unrestricted pore class in the question, the proof gives a positive finite constant \(J\) with
+\begin{equation*}
+  S(L)\longrightarrow J,\qquad
+  \lim_{C\to\infty}\liminf_{L\to\infty}S_C(L)
+  =\lim_{C\to\infty}\limsup_{L\to\infty}S_C(L)=J .
+\end{equation*}
+Here \(J\) is the supremum in Zhang and Cui, \#10683 §4 over compact junction modifications of three unit pipes. In the units of the question this gives
+\begin{equation*}
+ k_\mathrm{opt}=\frac{\phi^2}{72\pi}
+      +\frac{J}{72\pi\sqrt{3\pi}}\phi^{5/2}
+      +o(\phi^{5/2}).
+\end{equation*}
+No numerical evaluation of \(J\), rate, or existence of an optimal junction is required by the statement or asserted here.
+
+\subsection{Source and scope check}
+
+The problem statement follows PC-91188 / issue \#10683 (zero prior submitted solutions).
+
+\begin{itemize}
+\item Question condition $|$ Where it is used
+\item Flat cubic torus, arbitrary real \(L>10\) tending to infinity $|$ GLOBAL §§1--2. The partition works for all sufficiently large real \(L\), since the lengths of its intervals can vary.
+\item Arbitrary open pore of volume \(3\pi L\) $|$ GLOBAL (G2) for the upper bound. Exact restoration below for the lower bound. Empty feasible classes make no contribution to the supremum.
+\item Signed permutation symmetry about zero $|$ GLOBAL §§1--3. The midpoint translation commutes with every such permutation modulo \(L\). GLUE §5 restores the full group by taking a finite union of images.
+\item Zero extension and \(H^1_0\) closure before imposing divergence $|$ GLOBAL §1 takes the minimizer in this affine space. LOCAL and AXIS only need section support and Sobolev regularity. GLUE §5 checks the closure at the new seams.
+\item Distributional incompressibility and prescribed integral \(Le_1\) $|$ GLOBAL §§1,3--5. Full-period section fluxes are \(1,0,0\). The other two columns come from symmetry of the same pore.
+\item No imposed tube radius, connectivity, smoothness or topology $|$ LOCAL (L1) and AXIS (A1) apply to arbitrary sections. The global mass outside the three selected axes is a conclusion in (G6).
+\item Fixed envelope \(C\) before the inner limit $|$ A single fixed compact junction supplies one fixed admissible \(C\) for all large \(L\). The unrestricted upper bound uses a separate growing cut and never exchanges these limits.
+\item Finiteness and coefficient at order \(\phi^{5/2}\) $|$ GLOBAL (G3), (G7), (G1), and the expansion above using \(L^{-1}=\sqrt{\phi/(3\pi)}\).
+\end{itemize}
+
+\subsection{Proof order}
+
+1. Zhang and Cui's proposal \#10683 §§2--5 defines the cost and proves the lower bound. Its original upper bounds concern restricted geometries. No numerical estimate or program from the proposal is needed here.
+2. LOCAL.md f1fef2f2184f proves the reflected-box estimate (L1). The strict constant comes from a Euclidean section inequality after coordinate compression and recovery of the original tilted sections. AXIS.md 024c524c50b6 proves the independent fixed-axis estimate (A1) with energy and area remainders. Its level integration uses the coarea argument also given in \#10683 §17.
+3. GLOBAL.md 2f2011800bb4 combines these two bounds. Reflected sections and random boundary placement give (G3)--(G4). The near-equality classification and total cost select one common center. The outer flux bound gives (G7) without an endpoint loss. Section 5 produces the six traces.
+4. GLUE.md b511ef877fd1 proves the compact continuation independently from these trace hypotheses. GLOBAL §5 applies it to obtain the unrestricted limsup. The independent checks are in GLUE-REVIEW.md and audit/REVIEW\_LOCAL\_GLOBAL.md. The latter checked the original LOCAL and AXIS versions. Subsequent clarifications specified the order of the two limits and the absolute lower bound for \(b_0\).
+
+For completeness, given a fixed junction let \(\delta\) be its volume excess over \(3\pi T\) and \(F\) its saving \(T-E/g\) in large \(Q_T\). Scale lengths by \(s\) and velocity by \(s^{-2}\), crop and periodize. The exterior profiles already match on both sides of each periodic seam and carry the correct fluxes. The volume is \(3\pi Ls^2+\delta s^3\). The root giving exact volume satisfies \(s=1-\delta/(6\pi L)+O(L^{-2})\). The energy divided by \(g\) is \(s^{-3}(L/s-F)\), so the saving tends to \(F-2\delta/(3\pi)\). One fixed envelope contains this family. Taking the supremum proves the ordered lower bound. With the ordinary pipe union and the straight axial profile, \(\delta<0,F=0\), so positive savings exist for all large \(L\).
+
+The new result is the upper bound without geometric restrictions, obtained entirely by analytic estimates. The checks above do not include a formal proof assistant run, a new literature search or replication of the optional numerical lower bound.
+\newpage
+\section{Unrestricted localization of the cubic Stokes saving}
+
+This argument uses the pore convention and the junction score of Zhang and Cui, \#10683 §§2--5, together with LOCAL, AXIS and the continuation lemma in GLUE. It proves
+\begin{equation*}
+ \lim_{L\to\infty}S(L)=J
+   =\lim_{C\to\infty}\liminf_{L\to\infty}S_C(L)<\infty . \tag{G1}
+\end{equation*}
+The unrestricted step is the upper bound. We work along any sequence of admissible pores with \(L\to\infty\) and nonnegative saving. No diameter, regularity or connectivity assumption is added.
+
+\subsection{1. Flux and cost}
+
+For each direction \(i\), take the energy minimizer \(U^i\) with mean integral \(L e_i\). It exists by the direct method in the affine closed subspace of the zero-extended \(H^1_0\) space. Poincaré on the torus with prescribed mean gives compactness at each fixed \(L\), and strict convexity at fixed mean gives uniqueness. The pore symmetry gives equal energies \(R_\mathrm{flow}\) and, for each signed permutation \(P\),
+\begin{equation*}
+ U(Px)=P U(x)P^T .
+\end{equation*}
+In particular all diagonal entries are separately even about both fixed points of each coordinate circle, 0 and \(h=L/2\). Full-plane fluxes in the positive coordinate conventions satisfy
+\(\int_{x_i=t} U_i^\alpha=\delta_{i\alpha}\) almost everywhere.
+
+Use \(\mu\) from LOCAL. On every signed-permutation invariant region, its mass is \(1/g\) times the energy of the first column plus \(2/(3\pi)\) times the pore volume, where \(g=8/\pi\). On the whole torus,
+\begin{equation*}
+ \mu(\mathbb T_L^3)=3L-G,\qquad G=L-R_\mathrm{flow}/g. \tag{G2}
+\end{equation*}
+Write \(d_i\) for coordinate distance to \(\{0,h\}\) and \(F_D\) for the region where at least two \(d_i\)'s exceed \(D\). Set \(D=D_1\) from AXIS for §§2--3. We first prove
+\begin{equation*}
+                         \mu(F_D)=O(1),\qquad G=O(1). \tag{G3}
+\end{equation*}
+
+\subsection{2. Partition with reflected intervals}
+
+Fix a small \(\eta>0\), to be specified independently of all box sizes. Fix \(R\) large enough for (L1), with \(\eta R\ge b_0\) from (A1), \(R>10D\). Take \(L\) sufficiently large relative to \(R\). On each circle use the same partition. There are two fixed intervals of radius \(d\in[R,2R]\) around 0 and \(h\). Partition \((d,h-d)\) into free intervals of lengths between \(R\) and \(6R\), reflected on the negative semicircle.
+
+We shall choose the partition so the part of \(F_D\) within distance \(2\eta R\) of any dividing plane has \(\mu\)-mass at most \(C\eta\mu(F_D)\), with an absolute constant \(C\). To see this, choose \(d\) uniformly in \([R,2R]\). For fixed \(d\), subdivide \((d,h-d)\) first into equal intervals of length between \(2R\) and \(3R\), then displace each internal endpoint uniformly within \(R/4\) of its position. Conditional on \(d\), any given point has probability at most \(C\eta\) to be near such an endpoint. The same bound holds unconditionally for the endpoints determined by \(d\). Reflection, a union bound and integration give the choice.
+
+Use product boxes of the resulting partition. For direction \(i\) consider only transverse sections at free values of \(x_i\), of total length \(L-4d\). On such a section sum the absolute diagonal fluxes through its box sections, capped as follows.
+
+\begin{itemize}
+\item For a box with just one free coordinate use cap 1.
+\item For a box with two or three free coordinates use cap \(1/2\).
+\end{itemize}
+
+This sum is at least one. Indeed the first type individually contributes one if its cap is reached. In the second type, at least one transverse interval is free and has a disjoint reflected partner with identical flux. If any such cap is reached, its pair contributes one. When no cap is reached use the triangle inequality for unit flux. Thus the integrated sum over directions is at least \(3L-12d\).
+
+For boxes with at least two free coordinates, apply (L1) to their contributions, dropping any nonparticipating terms on the left. Such boxes lie in \(F_D\), even after enlargement. Each contributes at most \(.99\mu(B)\) plus a constant times the mass in the boundary belt from (L1). For a box with one free coordinate apply (A1) on each section, with \(b=\eta R\). Enlarge \textbf{only transversely}, so any extra mass is in \(F_D\). Write \(\mathcal D\) for the sum of the integrals of \(M-\min(1,|m|)\) on these sections, with the notation of (A1). It controls \(\alpha\) times their original mass inside \(F_D\). Boxes with no free coordinates contribute nothing. Denote their total mass by \(\mathcal C\), and the mass of original boxes with at least two free coordinates by \(\mathcal E\).
+
+All added costs are on the selected belt in \(F_D\), counted with bounded multiplicity by the side length bounds. Consequently
+\begin{equation*}
+ 3L-12d\le 3L-G-\mathcal C-\mathcal D-.01\mathcal E+
+ C'\eta\mu(F_D).
+\end{equation*}
+The constant \(C'\) is absolute, and
+\(\mathcal C+\mathcal D+.01\mathcal E\ge\min(\alpha,.01)\mu(F_D)\).
+Choose \(\eta\) small enough to absorb the last term with half to spare, and then choose the fixed \(R\) as above. This proves (G3) and also
+\begin{equation*}
+             \mathcal C+\mathcal D+\mathcal E=O(1). \tag{G4}
+\end{equation*}
+
+\subsection{3. Choosing a common center}
+
+We will repeatedly use the following observation. Whenever the mass of \(F_D\) is bounded, so are
+\(\int_{F_D}(|U|^2+|U|)\).
+Indeed \(F_D\) is covered by a bounded number of boxes with sides comparable to \(L\), contained in \(F_D\), using two coordinates with \(d_i>D\) and the entire third circle. Use the scaled Sobolev and support argument of LOCAL §1 in these boxes. The same observation holds when coordinate distance is taken only from zero.
+
+Fix a direction \(i\), and a pair \(a\) of transverse fixed points, each either 0 or \(h\). Write \(m_a(t)\) for the section integral of \(U_i^i\) on the square of radius \(d\) there. On the interval \(I=(d,h-d)\), replace the square indicator by a transverse smooth cutoff equal to one on the concentric square of radius \(L/16\) and supported within radius \(L/8\), with gradient \(O(1/L)\). The profile changes by \(O(1)\) in \(L^1(I)\), by (G3) and the preceding observation, because all differences are in \(F_D\). The new profile has total variation \(O(1/L)\) there by divergence, since the transverse gradient is also in \(F_D\). Therefore there are constants \(c_a\), depending on \(L\), with
+\begin{equation*}
+   \int_I|m_a(t)-c_a|\,dt=O(1),\qquad
+   \sum_a c_a=1+O(1/L). \tag{G5}
+\end{equation*}
+The sum follows from unit flux and the bounded \(L^1\) cost outside the four squares.
+
+By (G4), for each \(a\) there is a section on which \(M-\min(1,|m_a|)\) and \(|m_a-c_a|\) both tend to zero. The equality classification in AXIS implies that every limit of \(c_a\) lies in \(\{0,1,-1\}\), and these numbers are bounded. We must also rule out cancellation of unit fluxes of opposite signs. The four expanded squares for each \(i\) are disjoint. Across directions their corresponding cylinders intersect only in \(F_D\) and there at bounded multiplicity. Thus their integrated section masses over both free semicircles and all directions sum to at most \(3L+O(1)\), by (G2)--(G3). Their capped absolute fluxes give a lower bound for this sum. By (G5), reflection in \(x_i\), and permutation symmetry, this implies
+\begin{equation*}
+                    \sum_a\min(1,|c_a|)\le1+O(1/L).
+\end{equation*}
+Here the cutoffs for \(c_a\) may be taken permuted from the same symmetric transverse cutoff, and \(c_a\) the profile average. It follows that, along a subsequence, exactly one pair has limit 1 and all others limit zero. Exchanging the transverse coordinates excludes a mixed pair. Permutations force the same choice in all directions. Translation by \((h,h,h)\) if needed places the selected pair at \((0,0)\) without changing any problem condition.
+
+The other cylinders cost only \(O(1)\) in total. For each such pair, the set of free sections where \(|m_a|>1/8\) has bounded length by (G5). On it \(M\le 1+(M-\min(1,|m_a|))\). On its complement the last bound in (A1)'s statement gives \(\min(1,|m_a|)\le M/2\). Use (G4) and reflection. We conclude
+\begin{equation*}
+ \mu(F^0_D)+\int_{F^0_D}(|U|+|U|^2)=O(1),
+ \quad F^0_D=\{\text{at least two }|x_i|>D\}. \tag{G6}
+\end{equation*}
+Indeed the corners and boxes with two free coordinates have bounded cost, as do the unselected cylinders. In a selected cylinder only transverse points outside \(S_D\) need to be included, covered by (A1). Use coordinate representatives in \([-h,h]\) for absolute values.
+
+\subsection{4. Discarding the exterior without a constant loss}
+
+For any \(r\to\infty\), \(r<L/4\), choose smooth transverse cutoffs \(\chi\) equal to one on \(S_{r/2}\), zero outside \(S_r\), of modulus at most one and with gradient \(O(1/r)\). For each direction \(i\) and \(|t|>r\), put
+\begin{equation*}
+ b_i(t)=\int_{x_i=t}(1-\chi)U_i^i.
+\end{equation*}
+On the single arc \(|t|>r\) of the coordinate circle, (G6) and divergence imply
+\begin{equation*}
+ \int |b_i|=O(1),\qquad \mathrm{Var}(b_i)=O(1/r),\qquad
+ \|b_i\|_\infty=O(1/r).
+\end{equation*}
+In fact the derivative only uses the transverse gradient of \(\chi\), and the arc has length at least \(L/2\). Also
+\(\int |b_i|^{2/3}=O(1)\).
+To see this split \(1-\chi\) by a fixed finite smooth partition of unity on the scaled transverse torus into Euclidean charts, with gradients \(O(1/L)\). Use subadditivity, planar torsion as in (L2) on each chart and (G6) for all cost and cutoff terms. Consequently
+\begin{equation*}
+                    \int |b_i|=O(r^{-1/3})=o(1).
+\end{equation*}
+The central section flux using \(\chi\) equals \(1-b_i\). Its \(2/3\) power in absolute value thus integrates to at least \(L-2r-o(1)\). Apply the sharp planar inequality to \(\chi U_i^i\). Its cutoff energy error is \(O(1/r)\) in total because both the transverse gradient and the function have bounded squared integral on the transition by (G6). The three cylinders \(\{|x_i|>r,\ x_\perp\in S_r\}\) are disjoint. Summing gives
+\begin{equation*}
+ \mu(\mathbb T_L^3\setminus Q_{2r})\ge 3(L-2r)-o(1),\qquad
+ H_{2r}=6r-\mu(Q_{2r})\ge G-o(1). \tag{G7}
+\end{equation*}
+In particular the central cost is \(O(r)\). This step permits arbitrary defects at distances growing with the period.
+
+\subsection{5. Good traces}
+
+Choose a fixed radius \(D_*>2\) large enough that the disk of radius \(D_*-2\) contains the transverse square \(S_D\). Increase the fixed \(R\) from §2 at the outset if needed so each selected square contains the disk of radius \(D_*+2\). Let \(K\) be the smooth convex body of GLUE §1 with six planar caps. For \(L^{1/4}<r<L^{1/2}\), record the following quantities, all nonnegative.
+
+1. On the six full coordinate planes \(x_i=\pm r\), record the area of the pore and integral of \(|\nabla U|^2\) outside the disks of radius \(D_*-2\).
+2. Record the same quantities on \(\partial(rK)\) outside the six disks of radius \(D_*\).
+3. For the selected axis squares on those planes, record \(M-\min(1,|m|)\) and \(|m-c_{(0,0)}|\) from §§2--3.
+
+Let \(\lambda(r)\) be the sum. It has integral \(O(1)\) on this range. For the first two items use (G6) and coarea, since the gauge of the convex body is Lipschitz and away from the disks every point on the surface is in \(F^0_D\) for large \(r\). Indeed near each axis the boundary is exactly a planar cap, and the rest scales away from the axes. For the third item use (G4)--(G5). By averaging with \(dr/r\) choose radii such that
+\begin{equation*}
+                            r\lambda(r)=O(1/\log L)=o(1).
+\end{equation*}
+Take good slices throughout. Sobolev slicing in scaled surface charts gives \(H^1\) traces with the corresponding tangential derivatives, and zero almost everywhere off the pore there. This follows also by approximation in \(H^1\) and coarea on the fixed annular range for each \(L\).
+
+By (A1)'s equality classification and \(c_{(0,0)}\to1\), on the six disks of radius \(D_*+2\) the first column converges in \(H^1\) to the fields required by GLUE, with the same Cartesian convention at both ends. The full planes have the exact positive-coordinate fluxes of §1. The flux omitted by restricting to any radius-\(D_*\) disk is \(O(\lambda(r)^{3/2})\). Indeed cut off to zero inside radius \(D_*-2\), equal to one outside \(D_*\), and estimate the absolute integral of the resulting field. In the transition annulus the \(L^2\) norm is bounded by a constant times the tangential gradient norm by Poincaré, since a fraction tending to one is zero there. Thus the resulting field has support area at most \(\lambda(r)\) and gradient energy \(O(\lambda(r))\). Its squared norm is \(O(\lambda(r)^2)\) by the scaled interpolation proof of (A3) on the transverse torus. Hölder proves the assertion.
+
+Apply GLUE §1 to \(u=U^1\) with \(D_*\) and these radii. Together with (G7) it yields
+\begin{equation*}
+                              J\ge H_{2r}-o(1)\ge G-o(1).
+\end{equation*}
+The argument applies along a subsequence of any sequence of nonnegative savings. By (G3) the unrestricted limsup is finite. The periodic restoration and bounded-junction lower bound in \#10683 §§4--5 give \(J\le\lim_{C\to\infty}\liminf_{L\to\infty}S_C(L)\), and \(J>0\) already for the ordinary union of three unit tubes carrying \(P\). Indeed its volume deficit is strictly positive and its energy saving is zero. The reverse comparisons now follow by taking near maximizers along a limsup sequence. This proves (G1).
+\newpage
+\section{A strict local estimate away from the fixed axes}
+
+Throughout, velocity columns \(U^\alpha\) of a real \(3\times3\) matrix \(U\) are solenoidal and locally \(H^1\). They vanish almost everywhere off a measurable pore \(\Omega\). Use the measure
+\begin{equation*}
+ d\mu=(\pi|\nabla U|^2/24+2\,1_\Omega/(3\pi))\,dx.
+\end{equation*}
+Norms of matrices are Euclidean. For a rectangular box \(B\), \(B^{+h}\) moves all faces out by \(h\), and \(B^{-h}\) moves them in.
+
+\textbf{Local estimate.} There is an absolute \(C\). Fix \(0<\eta<1/20\). Whenever the side lengths of \(B\) lie in \([R,6R]\), the fields are defined on \(B^{+\eta R}\), and \(R\) is sufficiently large depending on \(\eta\), we have
+\begin{equation*}
+ \sum_{i=1}^3\int_{\mathbb R}
+  \min\left\{\tfrac12,\left|\int_{B\cap\{x_i=t\}} U_i^i\,dA\right|\right\}\,dt
+ \le .99\,\mu(B^{+\eta R})+
+ C\mu(B^{+\eta R}\setminus B^{-\eta R}). \tag{L1}
+\end{equation*}
+The cap \(1/2\) accounts for the reflected copies of any opening away from a fixed axis. No regularity of the pore or bound on its number of components is used.
+
+\subsection{1. Scaling and planar inequality}
+
+Write \(M=\mu(B^{+\eta R})\). The claim is immediate if \(M=0\) or \(M>20R\). Center the box at zero and write \(z=x/R\), \(D=B/R\), \(m_R=M/R\). In these coordinates let \(\mu_R\) be the image of \(\mu/R\) and \(T_R\) the image of \(U\,dx/R\). Its rows project along the corresponding coordinates with densities given by the original section fluxes. The columns remain divergence free.
+
+On the enlarged box, with constants uniform in all side lengths,
+\begin{equation*}
+ \int |U|^2\le C M^{2/3}\int|\nabla U|^2 .
+\end{equation*}
+Indeed apply Hölder on the support, then the scaled Sobolev inequality on a box, absorbing \(CM^{2/3}R^{-2}\int|U|^2\).
+
+For a Lipschitz function \(\chi(z)\) of modulus at most one, compactly supported in \(D^{+\eta}\), define the profile for a unit vector \(n\) by
+\begin{equation*}
+ f_{n,\chi,R}(s)=\int_{n\cdot x=Rs}\chi(x/R)U(x)^T n\,dA .
+\end{equation*}
+The sharp planar torsion inequality for a compactly supported scalar field \(v\) on support of area at most \(a\) is
+\((\int |v|)^2\le a^2\int|\nabla v|^2/(8\pi)\).
+It follows by symmetric rearrangement and the disk torsion function. Apply it to \(|\chi U|\) on planes, then minimize over the plane energy and area. This gives
+\begin{equation*}
+ \int |f_{n,\chi,R}|^{2/3}ds
+ \le \mu_R(\operatorname{supp}\chi)+o(1)m_R. \tag{L2}
+\end{equation*}
+The same estimate holds for the scalar profiles with integrand \(|\chi U|\). In fact the pointwise bound is \(\pi e/24+2a/(3\pi)\), using the section energy \(e\) of the cutoff matrix and the pore area \(a\) in its cutoff support. The integrated cutoff error is \(o(1)m_R\) by the box inequality and Cauchy--Schwarz, uniformly for any fixed Lipschitz bound. Here and below the little-oh limits first send \(R\) to infinity.
+
+\subsection{2. A change of coordinates}
+
+It suffices to consider sequences with \(R\to\infty\). Pass to a limit box \(D_0\) and \(m_R\to m_*\). We need a bound on local current mass. Direct use of \(T_R\) need not supply one.
+
+Use an auxiliary cutoff equal to one on \(D_0^{+.8\eta}\), supported inside \(D_0^{+.9\eta}\). Denote by \(g_i(s)\) the section cost with this cutoff on \(x_i=Rs\), using the full gradient of the cutoff matrix and the entire enlarged pore area on the section. Thus
+\begin{equation*}
+ \int g_i\le 2m_R,\qquad
+ \int_{x_i=Rs,\ x/R\in D_0^{+.8\eta}}|U|\,dA\le g_i(s)^{3/2}.
+\end{equation*}
+Fix \(\Lambda=10^6/\eta\). Define
+\begin{equation*}
+ F_{i,R}(t)=\int_0^t 1_{\{g_i(s)\le\Lambda\}}ds,\qquad
+ F_R(z)=(F_{i,R}(z_i))_{i=1}^3 .
+\end{equation*}
+Set \(g_i=0\) outside the defining interval. Each coordinate map is nondecreasing, 1-Lipschitz and within \(2m_R/\Lambda\) of the identity. Take a subsequence converging uniformly on compact sets to a coordinate map \(F\). The pushforwards
+\begin{equation*}
+ T'_R=(F_R)_\#(DF_R T_R),\quad
+ V_R=(F_R)_\#|DF_R T_R|,\quad
+ \bar\mu_R=(F_R)_\#\mu_R
+\end{equation*}
+are considered on \(O=D_0^{+.6\eta}\), whose preimage is inside \(D_0^{+.8\eta}\). We have \(V_R(O)\le 6\sqrt\Lambda\,m_R\). Moreover the variation of row \(i\) of \(T'_R\) projects onto coordinate \(i\) with density bounded by \(\Lambda^{3/2}\), by one-dimensional substitution. The chain rule shows that \(T'_R\) has divergence-free columns in \(O\). Pass to locally weak limits \(T,V,\bar\mu\) of these three measures, respectively. In particular \(|T|\le V\).
+
+For any fixed smooth test \(\phi\) of modulus at most one supported compactly in \(O\), use \(\chi=\phi\circ F_R\). The distributional derivative of \(f_{n,\chi,R}\) is
+\begin{equation*}
+ (n\cdot z)_\#\left[(DF_R T_R)^T\nabla\phi(F_R(z))\right]. \tag{L3}
+\end{equation*}
+This follows from divergence by testing with \(\chi(z)\psi(n\cdot z)\). The analogous projected row of \(\phi T'_R\) on coordinate \(i\) has density \(h_{i,\phi,R}\). It has bounded variation by the same identity with \(F_{i,R}(z_i)\) in the projection. By substitution, for almost all \(s\) such that \(F'_{i,R}(s)=1\),
+\begin{equation*}
+ h_{i,\phi,R}(F_{i,R}(s))=f_{e_i,\chi,R}(s).
+\end{equation*}
+Indeed a monotone map has only countably many nonsingleton fibers, with preimages negligible for \(F'_{i,R}(s)ds\). The compressed profiles converge strongly in \(L^1\) by BV compactness and uniqueness of their weak limit, the projected row \(h_{i,\phi}\) of \(\phi T\). Thus (L2) and the closed support bound give
+\begin{equation*}
+ \int |h_{i,\phi}|^{2/3}\le\bar\mu(\operatorname{supp}\phi). \tag{L4}
+\end{equation*}
+
+Choose one such \(\phi\) equal to one on \(D_0^{-.3\eta}\), zero outside \(D_0^{+.3\eta}\). In (L1) divided by \(R\), replacing \(1_D\) by \(\chi\) costs at most
+\(3\mu_R(D^{+\eta}\setminus D^{-\eta})+o(1)m_R\).
+Indeed the difference is supported in a belt of thickness \(.4\eta\) on either side. Use a larger smooth belt cutoff there, (L2) for its scalar profile and \(\min(1/2,u)\le u^{2/3}\) for \(u\ge0\).
+
+If \(m_*=0\), (L3) gives \(\sup|f_{n,\chi,R}|=O_{\eta,\Lambda}(m_R)\), since the profiles have compact support. Thus (L2) gives \(\int |f_{n,\chi,R}|=o(m_R)\), as needed. If \(m_*>0\), the discarded coordinate lengths and strong convergence give the following upper bound for the limsup of the cutoff expression,
+\begin{equation*}
+ \sum_i\int \min(1/2,|(h_{i,\phi})_i|)\,ds+3m_*/\Lambda . \tag{L5}
+\end{equation*}
+The next two steps identify a sharp lower bound for the cost of this limiting current.
+
+\subsection{3. Rectifiability directly from slices}
+
+Disintegrate row \(i\) of \(T\) over Lebesgue measure \(dt\) in \(y_i=t\), with transverse vector measures \(\sigma_t\). This is possible by the variation projection bound. Work on compact subrectangles inside \(O\) with boundaries null for \(\bar\mu+|T|\). Choose nested finite partitions in the two transverse directions into rectangles with mesh tending to zero, with the same null property for all dividing planes. Approximate indicators of the corresponding prisms by smooth tests in (L4), taking successively smaller closed neighborhoods as supports. This gives, on the longitudinal subinterval \(I\),
+\begin{equation*}
+ \int_I\sum_{C}|\sigma_t(C)|^{2/3}dt\le\bar\mu(O)
+\end{equation*}
+for each partition. The sums are increasing, hence bounded for almost every \(t\). For such a \(t\), the sums of \(|\sigma_t(C)|\) approach total variation on the rectangle by continuous approximation. Cells with \(|\sigma_t(C)|\le\varepsilon\) contribute at most \(C_t\varepsilon^{1/3}\) to those sums. All larger cells eventually lie in any given neighborhood of the finitely many atoms of variation at least \(\varepsilon\). Otherwise a converging sequence of points in those cells yields another such atom by shrinking diameters. Tightening the neighborhood and then sending \(\varepsilon\) to zero proves pure atomicity. Use countably many subrectangles exhausting \(O\).
+
+We give the graph argument since no rectifiability assumption was imposed. In a fixed longitudinal and transverse box as above, for each smooth transverse test \(\psi\) compactly supported in the transverse interior, the distributional derivative of \(t\mapsto\sigma_t(\psi)\) is bounded in variation by \(\operatorname{Lip}(\psi)\) times the projection of \(|T|\) there. This follows by divergence. For almost every \(t\) the one-dimensional centered maximal density of this finite projection is finite. At pairs of good times, using Lebesgue representatives, we obtain
+\begin{equation*}
+ |\sigma_t(\psi)-\sigma_{t'}(\psi)|\le C_t|t-t'|\operatorname{Lip}(\psi).
+\end{equation*}
+A countable dense test family and uniform Lipschitz approximation extend this to all compactly supported Lipschitz tests simultaneously. Group times by a common integer upper bound on \(C_t\).
+
+For each atom of norm at least \(\delta>0\), choose \(r>0\) so small that within distance \(4r\) the remaining variation is at most \(\delta/4\), and this neighborhood is inside the transverse interior. Use countably many choices of \(\delta,r\) and rational balls of radius \(r/2\) containing the atom. In a fixed group, two selected atoms at transverse distance \(d>0\) can be compared using the tent of height and radius \(d\) centered at the first. The preceding inequality then bounds \(\delta d/2\) by \(C_t|t-t'|\). This also gives uniqueness at each time in that group. The selected atoms thus lie on a Lipschitz graph over a subset of times, extendible to an interval. Taking the union over the three rows shows that \(T\) is carried by a countably rectifiable set \(\Gamma\) and absolutely continuous for \(\mathcal H^1\) there, since null length implies null projections.
+
+At \(|T|\)-almost every \(y\), the tangent measures under rescaling by \(l^{-1}\), with mass divided by \(l\) as \(l\downarrow0\), are a constant matrix times length on the tangent line for \(T\), and nonnegative finite multiples of the same length for \(\bar\mu,V\). Here one may partition \(\Gamma\) into disjoint finite-length graph pieces. On each piece use differentiation with respect to its length measure, the tangent formula for a Lipschitz graph, and zero density of singular parts, including mass on the other pieces. Divergence of the constant line matrix vanishes, so each column is parallel to the unit tangent \(\tau\). Write
+\begin{equation*}
+ T=\tau\otimes m\,\mathcal H^1|_\Gamma,\qquad
+ w=\frac{d\bar\mu}{d\mathcal H^1|_\Gamma}
+\end{equation*}
+on the pieces, ignoring any singular part of the cost and omitting zero-current points from \(\Gamma\).
+
+\subsection{4. Recovering the Euclidean section bound}
+
+We claim
+\begin{equation*}
+ w(y)\ge |m(y)|^{2/3}\qquad\text{for }|T|\text{-almost every }y. \tag{L6}
+\end{equation*}
+Fix a typical \(y\) as above. For each coordinate with \(\tau_i\ne0\), the inverse \(G_i\) of the limiting coordinate function \(F_i\) is single-valued at \(y_i\) and has finite derivative \(G_i'(y_i)\ge1\). Indeed the ambiguous values are countable, derivatives of a monotone generalized inverse exist almost everywhere, and the area formula on the graph pieces discards the exceptional projected sets where \(\tau_i\ne0\). Choose either monotone inverse convention. At a point of differentiability both endpoints of neighboring fibers have the same first-order expansion, by one-sided limits. Put
+\begin{equation*}
+ n=\tau,\quad s_0=\sum_{\tau_i\ne0}\tau_iG_i(y_i),\qquad
+ \gamma=\sum_{\tau_i\ne0}\tau_i^2 G_i'(y_i)\ge1 .
+\end{equation*}
+
+For a smooth \(\varphi\) of modulus at most one supported compactly inside the unit ball, let \(\phi_l(z)=\varphi((z-y)/l)\) and use the \textbf{original} tilted planes in (L3). Consider the profile
+\begin{equation*}
+ u\mapsto f_{n,\phi_l\circ F_R,R}(s_0+lu).
+\end{equation*}
+For \(F_R(z)\) within \(l\) of \(y\) in the defining boxes,
+\begin{equation*}
+ (n\cdot z-s_0)/l
+ =\sum_{\tau_i\ne0}\tau_i G_i'(y_i)(F_{i,R}(z_i)-y_i)/l+o(1)
+\end{equation*}
+uniformly in the successive limits \(R\to\infty\), \(l\downarrow0\). Here successive limits mean that the limsup of the error as \(R\to\infty\) tends to zero as \(l\downarrow0\). This follows by the inverse expansion applied to \(F(z)\) and uniform convergence of \(F_R\) for each fixed \(l\). Coordinates with zero tangent component never require an inverse.
+
+The rescaled profiles have uniformly bounded support and variation in these successive limits. Indeed the variation is bounded by \(C V_R(\overline B_l(y))/l\), which remains bounded by the tangent formula after the first limit. This bound also permits replacing the projected argument of any smooth derivative test by the displayed linear expression \textbf{before} pushing forward, even if different currents cancel under \(F_R\). Thus by (L3) and the tangent of \(T\), the profile derivatives converge distributionally to the image under \(t\mapsto\gamma t\) of
+\(m\,\partial_\tau\varphi(t\tau)\,dt\).
+Consequently the compactly supported profiles converge in \(L^1\) to \(m\varphi((u/\gamma)\tau)\) by BV compactness. Equivalently one may take any sequence \(l\downarrow0\) and then choose \(R\) sufficiently large at each step for the fixed-\(l\) estimates and a countable dense set of tests.
+
+Applying (L2), divided by \(l\), bounds the limiting integral of the \(2/3\) power by the limit of \(\bar\mu(\overline B_l(y))/l=2w(y)+o(1)\). Thus
+\begin{equation*}
+ \gamma |m|^{2/3}\int|\varphi(t\tau)|^{2/3}\,dt\le 2w(y).
+\end{equation*}
+Taking bumps tending to one inside the ball proves (L6).
+
+\subsection{5. Strict saving}
+
+By the one-dimensional area formula on the graphs, the projected row \(h_{i,\phi}\) is almost everywhere the sum over the fiber of \(\operatorname{sgn}(\tau_i)\phi m\) for \(\tau_i\ne0\). The capped absolute value is subadditive. Hence the sum of integrals in (L5) is at most
+\begin{equation*}
+ \int_\Gamma\sum_i|\tau_i|\min(1/2,|m_i|)\,d\mathcal H^1
+ \le\int_\Gamma \min(\sqrt3/2,|m|)\,d\mathcal H^1
+ \le (\sqrt3/2)^{1/3}\bar\mu(O).
+\end{equation*}
+Use Cauchy--Schwarz and (L6) in the last steps. Since \(\bar\mu(O)\le m_*\) and \((\sqrt3/2)^{1/3}+3/\Lambda<.99\), both cases of §2 prove (L1) by contradiction, for instance with \(C=4\).
+\newpage
+\section{Sections at fixed axes}
+
+Use the notation of LOCAL. Write \(S_d=(-d,d)^2\). On a plane with coordinate normal \(e_i\), set \(f=U_i^i\) and
+\begin{equation*}
+ d\nu=(\pi|\nabla U|^2/24+2\,1_\Omega/(3\pi))\,dA.
+\end{equation*}
+Here the gradient includes both tangential derivatives and any recorded normal derivative. Only \(H^1\) regularity on the section and the vanishing off \(\Omega\) are needed. Suppose \(f\) is even separately in the two transverse variables.
+
+\textbf{Section estimate.} There are absolute constants \(D_1>2,\alpha>0,b_0>0\) such that for \(d\ge b\ge b_0\),
+\begin{equation*}
+ h=\min(1,|m|),\quad m=\int_{S_d} f,\qquad
+ h\le M-\alpha \nu(S_{d+b}\setminus S_{D_1}),\qquad M=\nu(S_{d+b}). \tag{A1}
+\end{equation*}
+We also have \(h\le |m|^{1/3}M\). If \(M-h\to0\), along subsequences either \(M,m\to0\) or \(M\to1\) and \(m\to\pm1\). In the latter case the fields converge in tangential \(H^1\) on the squares to the matrix whose only nonzero entry is
+\(\pm(2/\pi)(1-|y|^2)_+\) in position \(ii\). All recorded normal derivative energies then tend to zero. The choices \(d,b\) need not diverge.
+
+\subsection{1. A planar area loss}
+
+For a nonnegative compactly supported \(H^1\) function \(v\) with the two reflection symmetries, suppose its nonzero set lies up to null sets in a region of area \(A\le3\pi\). Put \(W\) equal to the area of that region outside \(S_{D_0}\), where \(D_0=100\). Then
+\begin{equation*}
+ (\int v)^2\le \frac{\int|\nabla v|^2}{8\pi}
+             (A^2-cAW) . \tag{A2}
+\end{equation*}
+Here and below \(c>0\) denotes an absolute constant, allowed to decrease.
+
+First consider smooth symmetric functions, allowing an initial positive truncation and area up to \(4\pi\). At a regular positive level \(t\) let \(q(t)\) be the area and \(P(t)\) the perimeter of the superlevel set. Write \(q_0\) for the area of the positive set. Let \(t_*\) be the infimum of regular levels with perimeter at most 80, including empty levels. For \(0<t<t_*\), almost everywhere,
+\(q(t)^2/P(t)^2\le q(t)/(8\pi)\).
+The level-set Cauchy--Schwarz argument of Zhang and Cui \#10683 §17 now gives
+\begin{equation*}
+ (\int \min(v,t_*))^2
+ \le \frac{\int|\nabla\min(v,t_*)|^2}{8\pi}
+             \tfrac12 (q_0^2-q(t_*)^2).
+\end{equation*}
+Indeed the energy density on a regular level times \(-q'\) dominates \(P^2\). After Cauchy--Schwarz the remaining integral of \(q(-q')\) is at most the half difference of squares, allowing singular variation.
+
+Take regular \(t\downarrow t_*\) with \(P(t)\le80\), allowing the constant sequence if the infimum is attained. Each connected component of the positive set of \((v-t)_+\) has both coordinate widths at most 40, by projection of its boundary. Each component reaching outside \(S_{D_0}\) therefore has a disjoint reflected copy of equal area, so its own area is at most \(q(t)/2\). Applying the usual planar torsion bound separately to these components and Cauchy--Schwarz gives a coefficient in place of \(A^2\) equal to at most
+\begin{equation*}
+ \sum_j A_j^2\le q(t)^2-\tfrac12 q(t)W_t ,
+\end{equation*}
+where \(A_j\) are component areas and \(W_t\) is the superlevel area outside \(S_{D_0}\). Pass to \(t_*\) and combine the two pieces by Cauchy--Schwarz using their disjoint gradient energies. With \(q=q(t_*),w=W_{t_*}\), the total coefficient is at most
+\begin{equation*}
+ \tfrac12(A^2-q^2)+q^2-\tfrac12 q w
+ \le A^2-cAW.
+\end{equation*}
+For the last step use \(W\le A-q+w\), separating \(q<A/2\) and \(q\ge A/2\).
+
+For general \(v\), approximate symmetrically by smooth compactly supported functions with \(H^1\) errors \(o(\varepsilon)\), and take their positive parts above \(\varepsilon\). Their positive sets outside the prescribed region have area \(o(1)\) by Chebyshev. Enlarge the region by that excess and pass to the limit using convergence of positive truncations in \(H^1\) and in \(L^1\) on a common compact support. This proves (A2).
+
+\subsection{2. Cutting off a square}
+
+If \(M\ge2\) then \(h\le M/2\) and \(h\le |m|^{1/3}M\) directly. Otherwise \(A=|\Omega\cap S_{d+b}|\le3\pi\). Write \(E=\int_{S_{d+b}}|\nabla U|^2\). Throughout these squares,
+\begin{equation*}
+ \|U\|_2^2\le C A E . \tag{A3}
+\end{equation*}
+For example, the scaled planar interpolation bound
+\(\|U\|_4^2\le C\|U\|_2(\|\nabla U\|_2+d^{-1}\|U\|_2)\)
+and Hölder give this by absorption. It also applies with \(A\) replaced by the area of any smaller support.
+
+Let \(\chi\) be an even smooth cutoff between zero and one, equal to one on \(S_d\), compactly supported in \(S_{d+b}\), with derivatives up to order two bounded by \(C b^{-j}\) in order \(j\). Use \(v=\chi |f|\). We have
+\begin{equation*}
+ \int|\nabla v|^2=\int\chi^2|\nabla_\mathrm{tan} f|^2-\int\chi\Delta\chi\, f^2
+ \le E+C b^{-2} W E . \tag{A4}
+\end{equation*}
+Indeed (A3) on a cutoff vanishing in \(S_{D_0}\) and equal to one outside \(S_{D_0+1}\) bounds the \(L^2\) mass there by \(CWE\). Take \(b_0>D_0+9\) sufficiently large so that (A2), (A4) imply
+\begin{equation*}
+ |m|^2\le(\int v)^2\le \frac{E}{8\pi}(A^2-cAW).
+\end{equation*}
+In particular the weighted arithmetic-geometric mean inequality with effective area \(A-c'W\) gives
+\begin{equation*}
+ |m|^{2/3}\le M-c''W . \tag{A5}
+\end{equation*}
+Since \(h\le |m|^{2/3}\), this controls the distant area. Also \(h\le |m|^{1/3}M\).
+
+\subsection{3. Energy and equality}
+
+For clarity we first prove compactness in the equality case of (A5) and \(h\le M\). Along any sequence with \(M-h\to0\), (A5) implies \(W\to0\). Passing to limits of the numbers \(m,M\), the function \(|m|^{2/3}-\min(1,|m|)\) can vanish only at \(0,\pm1\). In the nonzero case, equality in the arithmetic-geometric mean forces \(A\to\pi\), \(E\to8/\pi\).
+
+Use local Rellich compactness on \(S_{D_0+3}\) and take a subsequence. By (A3), the \(L^2\) mass outside \(S_{D_0+1}\) tends to zero. The limit extends by zero, and has scalar integral \(\pm1\) by the uniform bound on area. Its nonzero set has area at most \(\pi\) by almost everywhere convergence. The planar torsion inequality forces full energy \(8/\pi\), strong convergence of all gradients and vanishing of any remaining gradient energy. Equality gives a signed unit-flux disk profile. One can see this directly from the same level argument as in §1 with \(P^2\ge4\pi q\). Equality requires equality in the planar isoperimetric inequality at almost every positive nonempty level of the absolute value. Here coarea gives the reciprocal-gradient bound for almost every level as in \#10683 §17. Equality also precludes a positive-measure set of nonempty levels where \(-q'=0\), by the level Cauchy--Schwarz bound. The superlevel disks are centered by reflection symmetry, and equality in the unit disk torsion bound gives the formula. Equality of the absolute and signed integral in modulus fixes its sign. All other entries have zero gradient and vanish by support. This is the stated strong convergence. For \(M\to0\) the strong vanishing follows directly from (A3).
+
+Now put \(D_1=D_0+6\). If (A1) failed for any positive uniform \(\alpha\), there would be a sequence with
+\begin{equation*}
+ 0\le M-h=o(\nu(S_{d+b}\setminus S_{D_1})),\qquad
+ \nu(S_{d+b}\setminus S_{D_1})>0.
+\end{equation*}
+The cases \(M\ge2\) and \(M\to0\) are excluded by the bounds already proved. In the remaining case the energy and \(L^2\) mass beyond \(S_{D_0+1}\) tend to zero. Applying (A3) to a cutoff vanishing there on the inside and equal to one outside \(S_{D_0+2}\) gives
+\(\|U\|^2_{L^2(S_{d+b}\setminus S_{D_0+2})}=o(1)W\).
+Use a fixed cutoff \(\psi\) equal to one on \(S_{D_0+3}\), supported in \(S_{D_1}\), and \(0\le\psi\le1\). Hence \(|m|\le\int\psi |f|+o(1)W\) by Hölder and the area bound \(W\) on the discarded set. The identity in (A4) now bounds the cutoff energy by the energy inside \(S_{D_1}\) plus \(o(1)W\). Since \(|m|\to1\), the ordinary planar inequality gives
+\begin{equation*}
+ h\le |m|^{2/3}\le \nu(S_{D_1})+o(1)W.
+\end{equation*}
+Together with \(c'' W\le M-h\) from (A5) this contradicts the sequence. Thus (A1) holds with absolute constants.
+\newpage
+\section{Compact solenoidal continuation of sparse traces for PC-091188}
+
+Use the definitions of Zhang and Cui, \#10683, §§2--5. In particular
+\(Q_{2r}=(-r,r)^3\), \(g=8/\pi\), and
+\(H_{2r}=6r-E/g-2|\Omega\cap Q_{2r}|/(3\pi)\) for the given velocity.
+All trace norms below are for the zero-extended field.
+
+\subsection{1. The interface}
+
+Let \(K\subset(-1,1)^3\) be a fixed smooth convex open body, invariant
+under signed permutations and containing zero. Suppose its boundary has
+six planar caps on \(x_i=\pm1\), each containing the centered disk of
+radius \(1/4\). For example take
+\(\sum_i F(|x_i|)<1\), with \(F\) smooth convex, zero on \([0,1/2]\),
+strictly increasing above \(1/2\), and \(F(1)=1\).
+Write \(\Sigma_r=\partial(rK)\). Let \(r\to\infty\), \(2r<L\), and take
+any competitors from §2 of \#10683 satisfying the following conditions for
+a fixed \(D>2\).
+
+\begin{itemize}
+\item On the six planar disks of radius \(D+2\) the traces converge in
+\end{itemize}
+  \(H^1\) to the prescribed outlet fields \(P_*\). The two \(x\) outlets
+  use \(P\) in the global coordinates and the other four use zero.
+\begin{itemize}
+\item The whole trace belongs to \(H^1(\Sigma_r)\). Off the six disks of
+\end{itemize}
+  radius \(D\), its nonzero area plus the integral of the squared
+  tangential gradient is at most \(\lambda=o(1/r)\).
+\begin{itemize}
+\item On each radius \(D\) disk the outward flux differs from that of \(P_*\)
+\end{itemize}
+  by at most \(C\lambda^{3/2}\).
+
+Then there are junctions in the exact sense of \#10683 §4 with scores
+\begin{equation*}
+                       J(D_r,w_r)\ \ge\ H_{2r}-o(1).                 \tag{1}
+\end{equation*}
+In particular this does not require the small traces away from the caps
+to have zero flux on their individual connected components. One can
+increase \(\lambda\) to include a budget measured on other surfaces.
+
+For the last hypothesis it suffices that on each full transverse torus
+\(x_i=\pm r\), the area and tangential energy of the trace outside the
+central disk of radius \(D\) sum to at most \(\lambda\), with the usual
+total flux there. To see this, cut off from zero to one in the annulus
+\(D<|x_\perp|<D+1\) and apply the planar bound of \#10683 §6 in coordinate
+patches. Here and below the annulus itself has an \(L^2\) norm bounded by
+\(C\sqrt\lambda\), by Poincaré with a zero set of at least half its area.
+To get the \(L^1\) bound on the annulus up to the inner rim, extend its
+restriction by reflection through the two circular boundaries inside a
+fixed smaller collar, then multiply by a fixed cutoff. This preserves
+the \(O(\lambda)\) bounds on area and squared gradient. The scaled torus
+has a fixed finite cover with cutoffs of gradient \(O(1/L)\). For the
+field cut off outside the disk the \(L^2\) term of these cutoffs is
+controlled by the torus Poincaré inequality with a half-area zero set,
+with constant \(CL\). In each patch the planar bound for the modulus
+now gives an \(L^1\) cost \(O(\lambda^{3/2})\). The same annular argument
+applies on the flat caps.
+
+\subsection{2. A fixed-size lift}
+
+In coordinates \((y,z)\in\mathbb R^2\times[0,1]\), let
+\(h=(b,f)\in H^1(\mathbb R^2)^3\) be supported in the unit square
+centered at zero, or in a fixed enlargement of it, with \(\int f=0\).
+There is a solenoidal lift with this bottom trace, zero near the top,
+supported transversely in another fixed square and with \(H^1\) norm
+at most \(C\|h\|_{H^1}\).
+
+Indeed take a fixed smooth compactly supported one-dimensional function
+\(\varrho\) of integral one. Put \(m(t)=\int f(s,t)\,ds\) and
+\begin{equation*}
+ Y_1(s,t)=\int_{-\infty}^s(f(a,t)-\varrho(a)m(t))\,da,\qquad
+ Y_2(s,t)=\varrho(s)\int_{-\infty}^t m(a)\,da .
+\end{equation*}
+Then \(Y\) is compactly supported, \(\operatorname{div}_y Y=f\) and
+\(\|Y\|_{H^1}\le C\|f\|_{H^1}\). For a compactly supported smooth
+mollifier \(\beta\) on the plane and \(\chi\) equal to one near zero and
+zero near one, set
+\begin{equation*}
+ A(y,z)=\chi(z)\left(Y(y)-\int_0^z\beta_t*b(y)\,dt\right),\qquad
+ V=(-\partial_z A,\operatorname{div}_y A),\quad
+ \beta_t(y)=t^{-2}\beta(y/t).
+\end{equation*}
+The trace and divergence follow directly. Differentiating
+\(\int\beta(a)b(y-za)\,da\) costs at most \(C\|\nabla b\|_2\) in
+\(L^2_y\). The only extra estimate for the normal velocity follows by
+Plancherel from
+\begin{equation*}
+ |\xi|^2\int_0^z |\widehat\beta(t\xi)|\,dt\le C|\xi|.
+\end{equation*}
+Thus the lift works also for \(H^1\) data by approximation.
+
+On a fixed physical square one can compress this lift to thickness
+\(\varepsilon\le1\) while preserving the bottom trace. First lift
+\((\varepsilon b,f)\), then read the lift at \(z/\varepsilon\) and divide
+its two tangential components by \(\varepsilon\).
+The energy is at most \(C\varepsilon^{-3}\|h\|_{H^1}^2\), with volume
+\(O(\varepsilon)\). This will be used only for small data on the six caps.
+
+\subsection{3. Routing in a flat chart}
+
+Let \(H\ge1\). Let \(h\in H^1(\mathbb R^2)^3\) be supported in the
+central half of a square of side \(H\), with
+\begin{equation*}
+             |\{h\ne0\}|+\int |\nabla h|^2\le \Lambda,\qquad
+             0<\Lambda=o(1).
+\end{equation*}
+Write \(\psi_a(y)=a^{-2}\psi(y/a)\) for a fixed smooth radial bump of
+integral one supported in the unit disk. We build a solenoidal field on
+\(0<z<H\) going from \(h\) to \(m\psi_{\sqrt\Lambda}e_z\) centered on
+the square at the top, \(m=\int h_z\). The field stays within the square
+for sufficiently small \(\Lambda\). It has closed support of volume at
+most \(CH\Lambda\), energy at most \(CH\Lambda\), and squared \(L^2\)
+norm at most \(CH\Lambda^2\). All constants are uniform.
+
+\textbf{Decomposition.} Enlarge the nonzero set by taking the open set
+\(O\) where its uncentered square maximal function exceeds a sufficiently
+small fixed number \(\alpha_0>0\). By the weak maximal inequality
+\(|O|\le C\Lambda\), and almost every nonzero point lies in \(O\).
+All such enlargements stay near the central half, since any witnessing
+square has side \(O(\sqrt\Lambda)\). Fix a dilation \(B>2\) sufficient
+for the transverse support in §2 for inputs supported on the doubled
+unit square, independent of the input norm. Take the maximal dyadic
+subsquares \(Q_i\) of the original square such that \(4BQ_i\subset O\),
+using closed dilates. They cover \(O\) up to grid conventions, their
+interiors are disjoint, and \(BQ_i\) have bounded overlap. Indeed the
+distance to the complement on \(BQ_i\) is comparable to the side \(a_i\),
+by maximality.
+A square of side \(Ca_i\) containing \(2Q_i\) and a point of \(O^c\)
+therefore has nonzero area fraction at most \(\alpha_0\). Choosing
+\(\alpha_0\) small gives at least half zero area even in \(2Q_i\).
+
+Use a smooth partition on \(O\), supported on \(2Q_i\), with gradient
+bounded by \(C/a_i\), obtained by normalizing dilated bumps equal to one
+on \(Q_i\). The resulting pieces \(h_i\) satisfy, with
+\(E_i=\int_{2Q_i}|\nabla h|^2\),
+\begin{equation*}
+ \int (a_i^{-2}|h_i|^2+|\nabla h_i|^2)\le CE_i,\qquad
+ |m_i|=\left|\int(h_i)_z\right|\le Ca_i^2\sqrt{E_i},\qquad
+ \sum_i(a_i^2+E_i)\le C\Lambda .                                      \tag{2}
+\end{equation*}
+Here the first bound uses Poincaré on \(2Q_i\). The sum of the pieces
+equals \(h\) in \(H^1\) by bounded overlap, convergence and a.e. equality.
+
+\textbf{Bottom pieces.} On \(0\le z\le a_i\) go from \(h_i\) to the axial
+profile \(m_i\psi_{\tau a_i}e_z\) centered at \(Q_i\), for fixed
+\(0<\tau<1/10\). Subtract that profile from \(h_i\), apply §2 on scale
+\(a_i\), and add the constant-in-height profile back. Energy, volume and
+squared \(L^2\) cost respectively at most
+\(Ca_i E_i,Ca_i^3,Ca_i^3 E_i\). The transverse support stays in a fixed
+dilate \(BQ_i\) as chosen above. On any horizontal slice the squared
+\(L^2\) norm of this piece is at most \(Ca_i^2 E_i\), by the
+one-dimensional trace inequality in height applied before rescaling.
+
+\textbf{Merging.} At each dyadic ancestor \(Q\) containing leaves define
+\begin{equation*}
+ A_Q=\sum_{Q_i\subseteq Q}a_i^2,\quad
+ D_Q=\sum_{Q_i\subseteq Q} E_i,\quad
+ m_Q=\sum_{Q_i\subseteq Q}m_i,\quad b_Q=\tau\sqrt{A_Q}.
+\end{equation*}
+Consequently \(b_Q\le\tau\,\mathrm{side}(Q)\) and
+\(|m_Q|\le C A_Q\sqrt{D_Q}\). At the root alone put \(b_Q=\sqrt\Lambda\).
+Choose \(\tau\) also small enough that the root radius dominates all child
+radii, using (2). The case of no leaves has the zero extension.
+
+For a non-root square \(Q\) of side \(a\), use \(a\le z\le2a\) to move
+its profile from its center to the center of its parent \(Q'\), enlarging
+the radius from \(b_Q\) to \(b_{Q'}\). Interpolate the center \(c(z)\) and
+the radius \(d(z)\) by the same smooth nondecreasing step in
+\((z-a)/a\), constant near the ends. Set
+\begin{equation*}
+ V_z=m_Q\psi_{d(z)}(y-c(z)),\qquad
+ V_y=V_z\left(c'(z)+(y-c(z))\,d'(z)/d(z)\right).                     \tag{3}
+\end{equation*}
+This is divergence free by differentiation. Its traces are axial and
+the incoming profiles at a parent sum exactly to its prescribed profile.
+The support lies inside the parent, by convex interpolation of the two
+disks. The first derivatives of \(c,d\) are bounded, the second ones
+\(O(1/a)\), and \(d\le Ca\). Hence
+\begin{equation*}
+ |V|\le C|m_Q|/d^2,\quad |\nabla V|\le C|m_Q|/d^3,\qquad
+ \int|\nabla V|^2\le Ca\,m_Q^2/b_Q^4\le CaD_Q .
+\end{equation*}
+Volume is bounded by \(Ca b_{Q'}^2\) and squared \(L^2\) norm by
+\(Ca b_{Q'}^2D_Q\). At a fixed height at most four such fields overlap
+a.e. Summing at each scale gives bounds \(Ca\Lambda,Ca\Lambda\) and
+\(Ca\Lambda^2\) on energy, volume and squared \(L^2\) norm respectively.
+The geometric sum and (2) give the claimed total estimates.
+
+Above any positive height the construction uses only finitely many
+pieces. Traces match at each joint, with the bottom pieces from larger
+leaves simply added through that height. Thus the field belongs to
+\(H^1\) throughout the open layer. The sum of the bottom pieces on each
+slice converges in \(L^2\) to \(h\) as \(z\downarrow0\). Indeed the tail
+is uniformly small by the slice bound and bounded overlap, and each
+fixed piece has the prescribed trace. At heights
+\(a<z<2a\) the merging pieces have squared slice norm at most
+\(C\Lambda\sum_{a_i\le a} E_i\), which tends to zero as \(a\downarrow0\).
+The bottom trace is therefore exact. Accumulation of infinitely many
+supports can add points only on the bottom plane. This proves the
+closed-support volume bound as well.
+
+\subsection{4. The exterior extension}
+
+On \(\Sigma_r\) let \(q\) be the original trace minus \(P_*\), where
+\(P_*\) is zero off the unit outlet disks. Its total outward flux is zero.
+On each of the six caps take a fixed cutoff \(\eta_j\), one through radius
+\(D\) and zero from radius \(D+1\). Use local outward normal \(n_j\)
+and let
+\begin{equation*}
+ m_j=\int_{\Sigma_r}\eta_j q\cdot n_j,\qquad
+ h_j=\eta_j q-m_j\psi_{\sqrt\lambda}n_j .
+\end{equation*}
+The bumps are centered on the cap axes. Enlarge \(\lambda\) by \(r^{-2}\)
+if needed to keep it positive. By §1, \(|m_j|\le C\lambda^{3/2}\).
+The squared \(H^1\) norm of each subtracted bump is \(O(\lambda)\)
+by scaling. Thus each \(h_j\) has zero total normal flux and tends to
+zero in \(H^1\). Apply the compressed lift in §2 to each \(h_j\) in the
+outward direction. Taking
+\(\varepsilon=(r^{-1}+\sum_j\|h_j\|_{H^1})^{1/2}\)
+makes both energy and volume \(o(1)\).
+
+The remaining trace \(h=q-\sum_j h_j\) has zero total flux. Its support
+area and squared \(H^1\) norm are \(O(\lambda)\). For the area here one
+uses the measure of the nonzero set, which need not have small closure.
+The gradient bound follows from the annular estimate and the hypotheses.
+For its \(L^2\) norm, cover the surface with unit-scale coordinate disks
+of bounded overlap.
+The charts have uniform constants by smoothness and scaling. On each
+disk a zero set of at least half its area gives Poincaré with uniform
+constant. Summing yields \(\|h\|_2^2\le C\lambda\).
+
+Cover the surface by a fixed finite number of graph charts scaled by \(r\).
+Take a partition of unity with derivatives \(O(1/r)\), supported in the
+central halves of the chart squares. Each square has side \(H=c r\)
+for a sufficiently small fixed \(c>0\). In an oriented rigid frame at
+its center, with third vector the outward normal, write the graph
+as \(z=\gamma(y)\). It has
+\begin{equation*}
+ \gamma(0)=0,\quad \nabla\gamma(0)=0,\quad
+ \gamma\le0,\quad \|\nabla^2\gamma\|_\infty\le C/r .
+\end{equation*}
+Use the map
+\begin{equation*}
+       X(y,z)=(y,z+\chi(z/H)\gamma(y)),\qquad 0\le z\le H,           \tag{4}
+\end{equation*}
+with \(\chi\) nonincreasing from one to zero, constant near both ends.
+It maps into the exterior above the graph, is a rigid chart near the top
+in physical coordinates, has uniformly bounded differential and inverse
+differential, and second derivatives \(O(1/r)\).
+Pull each partitioned trace back by the inverse of the Piola map
+\begin{equation*}
+                 V(X)= (DX)\widehat V/\det DX .
+\end{equation*}
+It preserves the normal flux integral, and the new trace satisfies
+the hypotheses of §3 with the same \(\Lambda=C_0\lambda\) for all charts,
+for a sufficiently large fixed \(C_0\). Push forward the resulting
+extensions. The change of variables in the divergence test gives
+solenoidality. The energy estimate after (4) uses the bound on
+\(\int(|\nabla\widehat V|^2+r^{-2}|\widehat V|^2)\), so the total volume
+and energy cost is \(O(r\lambda)\).
+
+There are now only finitely many upper ends. Each carries a radial bump
+of radius \(\sqrt\Lambda\) times a signed flux \(\mu_j\) in the outward
+direction. The fluxes sum to zero, and
+\(|\mu_j|\le C\Lambda^{3/2}\) by (2). Choose one end as receiver.
+For every other end take a smooth simple arc in the exterior, leaving
+its center along its outward normal and entering the receiver center
+along the negative receiver normal. Use straight segments near both
+ends. Such arcs may be chosen on the fixed exterior at scale one and
+then dilated by \(r\). Indeed both outward rays escape the convex body,
+and one may join them outside a larger ball and smooth the corners.
+
+In a transverse orthonormal frame along each arc transport
+\(\mu_j\psi_{\sqrt\Lambda}e_z\) by the Piola map of the normal tube,
+with \(z\) equal to arclength. Choose the frame smooth and constant on
+the straight ends. The tubes are valid for large \(r\) by scaling a fixed
+smooth embedded arc. As in (4), the maps have uniform first derivative
+and inverse derivative bounds and second derivatives \(O(1/r)\).
+Each tube has volume \(O(r\Lambda)\) and energy at most
+\(Cr\mu_j^2/\Lambda^2=O(r\Lambda)\).
+Radiality gives an exact trace at both ends in any such frame. At the
+receiver the sum of incoming traces is its prescribed outward trace
+because \(-\sum_{j\ne0}\mu_j=\mu_0\), with receiver indexed by zero.
+The field is the sum on any overlaps. Formally each piece extended by
+zero has surface terms in its distributional derivatives at the ends.
+Their sum vanishes on every joint by full vector trace matching. This
+also proves that intersections between different tubes cause no defect.
+
+Consequently the sum of these extensions gives an exterior solenoidal
+field \(V\) matching \(q\), with
+\begin{equation*}
+       \int |\nabla V|^2=o(1),\qquad
+       |\operatorname{supp} V|\le O(r\lambda+\varepsilon)=o(1).       \tag{5}
+\end{equation*}
+Here the closed support is compact up to \(\Sigma_r\), and points on
+\(\Sigma_r\) add no volume by §3.
+
+\subsection{5. The open pore and the score}
+
+Inside \(rK\) keep the old field. In the exterior use \(P+V\), where
+\(P\) is the straight axial field of \#10683 §4. Its restriction to
+\(\Sigma_r\) is exactly \(P_*\). Equal traces across the smooth surface
+give local \(H^1\) regularity and divergence zero everywhere.
+Moreover, \(|\nabla P|\) is bounded. The entire cross term in energy
+is bounded in absolute value by
+\begin{equation*}
+        2\|\nabla P\|_\infty
+             |\operatorname{supp} V|^{1/2}\|\nabla V\|_2=o(1).
+\end{equation*}
+In particular one does not lose a factor from the length of the straight
+arms.
+
+Choose a bounded open neighborhood of \(\Sigma_r\cup\operatorname{supp}V\)
+of volume \(o(1)\) by outer regularity and include all its signed
+permutation images. Take its union with \(\Omega\cap rK\) and with the
+three open unit cylinders in the exterior of \(\overline{rK}\).
+This is an open pore \(D_r\) with the exact required symmetry.
+No regularity of \(\partial\Omega\) is needed. For local no slip,
+a partition of unity on the support of any fixed compact cutoff
+separates the neighborhood of the seams, the interior of \(rK\), and
+the exterior away from the perturbation. In the neighborhood the product
+is \(H^1\) compactly supported in the pore. In the interior approximate
+using the original \(H^1_0\) condition multiplied by interior cutoffs.
+In the remaining exterior the ordinary zero-trace pipe profile suffices.
+This proves precisely the local closure condition of \#10683 §4.
+
+For all sufficiently large \(T\) the straight arms outside \(rK\) in
+\(Q_T\) have volume \(3\pi(T-2r)\) and energy \(g(T-2r)\). Indeed each
+unit cylinder leaves through a planar cap at axial distance \(r\).
+The retained interior has volume and energy bounded above by those
+on \(Q_{2r}\). The extra pore and energy cost is \(o(1)\) by (5).
+Inserting these bounds in \#10683 (2) proves (1).
+\end{document}
